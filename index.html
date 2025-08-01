@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIT POWER - Transforme Seu Corpo em 8 Semanas</title>
+    <meta name="description" content="Transforme seu corpo em 8 semanas com o método FIT POWER. Resultados reais, 100% natural e aprovado por mais de 10.000 alunos.">
+    <style>
+        /* FONTS */
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@800;900&display=swap');
+        
+        /* RESET */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* GLOBAL STYLES */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000;
+            color: white;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* FIT POWER STYLES */
+        .power-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .power-header::after {
+            content: "";
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M1200 0L0 0 892.25 114.72 1200 0z" fill="%23ff0000"></path></svg>');
+            background-size: cover;
+        }
+        
+        .power-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 5rem;
+            color: #ff0000;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 #000;
+        }
+        
+        .power-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+        
+        .power-cta {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255,0,0,0.4);
+        }
+        
+        .power-cta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255,0,0,0.6);
+        }
+        
+        .power-section {
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        .power-section-dark {
+            background: #111;
+        }
+        
+        .power-section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3.5rem;
+            color: #ff0000;
+            text-align: center;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+        
+        .power-badge {
+            background: #ff0000;
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            font-weight: 800;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .power-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid #ff0000;
+        }
+        
+        .power-card-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ff0000;
+        }
+        
+        .power-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .power-testimonial {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .power-testimonial::before {
+            content: "“";
+            font-size: 5rem;
+            color: #ff0000;
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: serif;
+        }
+        
+        .power-footer {
+            background: #000;
+            padding: 50px 0;
+            text-align: center;
+            border-top: 5px solid #ff0000;
+        }
+        
+        /* ANIMATIONS */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .power-title { font-size: 3rem; }
+            .power-subtitle { font-size: 1.2rem; }
+            .power-section-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <header class="power-header">
+        <div class="container">
+            <div>
+                <span class="power-badge pulse">VAGAS LIMITADAS</span>
+                <h1 class="power-title">TRANSFORME SEU CORPO EM 8 SEMANAS</h1>
+                <p class="power-subtitle">Método comprovado que já mudou a vida de mais de 10.000 alunos</p>
+                <button class="power-cta" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">QUERO ME INSCREVER AGORA</button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- RESULTS SECTION -->
+    <section class="power-section power-section-dark">
+        <div class="container">
+            <h2 class="power-section-title">RESULTADOS REAIS</h2>
+            <div class="power-grid">
+                <div class="power-card">
+                    <h3 class="power-card-title">+10.000 ALUNOS</h3>
+                    <p>Pessoas que já transformaram seus corpos com nosso método exclusivo.</p>
+                </div>
+                <div class="power-card">
+                    <h3 class="power-card-title">100% NATURAL</h3>
+                    <p>Sem uso de substâncias ilegais ou prejudiciais à saúde.</p>
+                </div>
+                <div class="power-card">
+                    <h3 class="power-card-title">8 SEMANAS</h3>
+                    <p>Duração média para ver resultados significativos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- TESTIMONIALS -->
+    <section class="power-section">
+        <div class="container">
+            <h2 class="power-section-title">DEPOIMENTOS</h2>
+            <div class="power-grid">
+                <div class="power-testimonial">
+                    <p>"Perdi 12kg em 8 semanas seguindo o método à risca. Nunca me senti tão bem!"</p>
+                    <p><strong>- Carlos, 32 anos</strong></p>
+                </div>
+                <div class="power-testimonial">
+                    <p>"Finalmente consegui definir o abdômen depois de anos tentando. O treino mudou minha vida."</p>
+                    <p><strong>- Ana, 28 anos</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FORMULÁRIO -->
+    <section id="form-section" class="power-section power-section-dark">
+        <div class="container" style="text-align: center;">
+            <h2 class="power-section-title">GARANTA SUA VAGA HOJE</h2>
+            <p style="font-size: 1.5rem; margin-bottom: 30px;">Preencha o formulário abaixo:</p>
+            <form style="max-width:500px; margin:0 auto; display:flex; flex-direction:column; gap:15px;">
+                <input type="text" placeholder="Seu nome" required style="padding:15px; border-radius:8px; border:none;">
+                <input type="email" placeholder="Seu e-mail" required style="padding:15px; border-radius:8px; border:none;">
+                <button type="submit" class="power-cta pulse">ENVIAR</button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer class="power-footer">
+        <div class="container">
+            <p id="ano-footer">© 2023 FIT POWER - Todos os direitos reservados</p>
+            <p style="margin-top: 20px;">Este site não faz parte do Facebook ou Facebook Inc.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Atualizar ano automaticamente
+        const ano = new Date().getFullYear();
+        document.getElementById('ano-footer').innerHTML = `© ${ano} FIT POWER - Todos os direitos reservados`;
+    </script>
+</body>
+</html>
